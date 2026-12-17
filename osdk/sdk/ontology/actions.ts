@@ -1,5 +1,3 @@
-export { approveProtocol } from './actions/approveProtocol.js';
-export { escalateOutOfSpec } from './actions/escalateOutOfSpec.js';
-export { logAnalysisResult } from './actions/logAnalysisResult.js';
-export { proposeTestProtocol } from './actions/proposeTestProtocol.js';
-export { scheduleEquipmentCalibration } from './actions/scheduleEquipmentCalibration.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';

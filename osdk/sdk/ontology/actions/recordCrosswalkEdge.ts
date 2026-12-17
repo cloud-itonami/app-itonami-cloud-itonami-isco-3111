@@ -8,14 +8,32 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace logAnalysisResult {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -35,50 +53,32 @@ export namespace logAnalysisResult {
       nullable: false;
       type: 'string';
     };
-    isOutOfSpec: {
-      displayName: 'IsOutOfSpec';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    loggedAt: {
-      displayName: 'LoggedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    measuredValue: {
-      displayName: 'MeasuredValue';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    protocolId: {
-      displayName: 'ProtocolId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    resultId: {
-      displayName: 'ResultId';
+    mappingRelation: {
+      displayName: 'MappingRelation';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    specificationLower: {
-      displayName: 'SpecificationLower';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
     };
-    specificationUpper: {
-      displayName: 'SpecificationUpper';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
     };
-    unitOfMeasure: {
-      displayName: 'UnitOfMeasure';
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -98,10 +98,16 @@ export namespace logAnalysisResult {
   };
 
   /**
-   * Records a new analytical result from a completed test protocol execution.
+   * Record a verified crosswalk edge from ISCO-3111.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -109,21 +115,15 @@ export namespace logAnalysisResult {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isOutOfSpec: ActionParam.PrimitiveType<'boolean'>;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly loggedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly measuredValue: ActionParam.PrimitiveType<'double'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly protocolId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly resultId: ActionParam.PrimitiveType<'string'>;
-
-    readonly specificationLower?: ActionParam.PrimitiveType<'double'> | null;
-
-    readonly specificationUpper?: ActionParam.PrimitiveType<'double'> | null;
-
-    readonly unitOfMeasure: ActionParam.PrimitiveType<'string'>;
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,70 +133,70 @@ export namespace logAnalysisResult {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Records a new analytical result from a completed test protocol execution.
+     * Record a verified crosswalk edge from ISCO-3111.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: logAnalysisResult.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<logAnalysisResult.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Records a new analytical result from a completed test protocol execution.
+ * Record a verified crosswalk edge from ISCO-3111.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isOutOfSpec
- * @param {ActionParam.PrimitiveType<"timestamp">} [loggedAt]
- * @param {ActionParam.PrimitiveType<"double">} measuredValue
- * @param {ActionParam.PrimitiveType<"string">} [protocolId]
- * @param {ActionParam.PrimitiveType<"string">} resultId
- * @param {ActionParam.PrimitiveType<"double">} [specificationLower]
- * @param {ActionParam.PrimitiveType<"double">} [specificationUpper]
- * @param {ActionParam.PrimitiveType<"string">} unitOfMeasure
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface logAnalysisResult extends ActionDefinition<logAnalysisResult.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'logAnalysisResult';
-    description: 'Records a new analytical result from a completed test protocol execution.';
-    displayName: 'Log Analysis Result';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ISCO-3111.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      AnalysisResult: {
+      Isco3111CrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: logAnalysisResult.ParamsDefinition;
-    rid: 'ri.action.log-analysis-result';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'log-analysis-result';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: logAnalysisResult.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'logAnalysisResult';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'log-analysis-result';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const logAnalysisResult: logAnalysisResult = {
-  apiName: 'logAnalysisResult',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'log-analysis-result',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };
