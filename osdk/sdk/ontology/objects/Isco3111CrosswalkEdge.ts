@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { TestProtocol } from './TestProtocol.js';
+import type { Isco3111ConceptNode } from './Isco3111ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,39 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace EquipmentCalibration {
+export namespace Isco3111CrosswalkEdge {
   export type PropertyKeys =
-    | 'calibrationId'
-    | 'calibrationType'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'equipmentId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isPassed'
-    | 'nextDueDate'
-    | 'performedAt'
-    | 'toleranceRange'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly supportedProtocols: TestProtocol.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco3111ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CalibrationId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly calibrationId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CalibrationType'
+     *   display name: 'ConceptNodeId'
      */
-    readonly calibrationType: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,15 +58,15 @@ export namespace EquipmentCalibration {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EquipmentId'
+     *   display name: 'EgressPermitted'
      */
-    readonly equipmentId: $PropType['string'] | undefined;
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -81,27 +82,33 @@ export namespace EquipmentCalibration {
     /**
      *   property status: active
      *
-     *   display name: 'IsPassed'
+     *   display name: 'MappingRelation'
      */
-    readonly isPassed: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NextDueDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly nextDueDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PerformedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly performedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ToleranceRange'
+     *   display name: 'TargetConceptCode'
      */
-    readonly toleranceRange: $PropType['double'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +124,35 @@ export namespace EquipmentCalibration {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<EquipmentCalibration, EquipmentCalibration.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco3111CrosswalkEdge, Isco3111CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EquipmentCalibration.Props = keyof EquipmentCalibration.Props,
-  > = $Osdk.Instance<EquipmentCalibration, OPTIONS, K>;
+    K extends keyof Isco3111CrosswalkEdge.Props = keyof Isco3111CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco3111CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EquipmentCalibration.Props = keyof EquipmentCalibration.Props,
+    K extends keyof Isco3111CrosswalkEdge.Props = keyof Isco3111CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface EquipmentCalibration extends $ObjectTypeDefinition {
+export interface Isco3111CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'EquipmentCalibration';
-  primaryKeyApiName: 'calibrationId';
+  apiName: 'Isco3111CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: EquipmentCalibration.ObjectSet;
-    props: EquipmentCalibration.Props;
-    linksType: EquipmentCalibration.Links;
-    strictProps: EquipmentCalibration.StrictProps;
-    requiredProps: 'calibrationId';
-    apiName: 'EquipmentCalibration';
-    description: 'A calibration event or schedule for analytical lab equipment ensuring measurement accuracy.';
-    displayName: 'Equipment Calibration';
+    objectSet: Isco3111CrosswalkEdge.ObjectSet;
+    props: Isco3111CrosswalkEdge.Props;
+    linksType: Isco3111CrosswalkEdge.Links;
+    strictProps: Isco3111CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco3111CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-3111 concepts to external registries.';
+    displayName: 'ISCO-3111 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,30 +160,30 @@ export interface EquipmentCalibration extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      supportedProtocols: $ObjectMetadata.Link<TestProtocol, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco3111ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'calibrationId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CalibrationId'
+       *   display name: 'CanonicalTargetId'
        */
-      calibrationId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CalibrationType'
+       *   display name: 'ConceptNodeId'
        */
-      calibrationType: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,15 +193,15 @@ export interface EquipmentCalibration extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EquipmentId'
+       *   display name: 'EgressPermitted'
        */
-      equipmentId: $PropertyDef<'string', 'nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,27 +217,33 @@ export interface EquipmentCalibration extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPassed'
+       *   display name: 'MappingRelation'
        */
-      isPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NextDueDate'
+       *   display name: 'OntologyVerificationState'
        */
-      nextDueDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PerformedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      performedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ToleranceRange'
+       *   display name: 'TargetConceptCode'
        */
-      toleranceRange: $PropertyDef<'double', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +257,21 @@ export interface EquipmentCalibration extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.EquipmentCalibration';
+    rid: 'ri.Isco3111CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'calibrationId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const EquipmentCalibration = {
+export const Isco3111CrosswalkEdge = {
   type: 'object',
-  apiName: 'EquipmentCalibration',
+  apiName: 'Isco3111CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'calibrationId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.EquipmentCalibration',
+    rid: 'ri.Isco3111CrosswalkEdge',
   },
-} satisfies EquipmentCalibration & { internalDoNotUseMetadata: { rid: string } } as EquipmentCalibration;
+} satisfies Isco3111CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco3111CrosswalkEdge;
